@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Фиолетовый Оракул | Да или Нет ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 25%, #4a2c6d 50%, #6b3fa0 75%, #8b5cf6 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .oracle-container {
+            max-width: 600px;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .crystal-card {
+            background: rgba(30, 10, 50, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(180, 130, 255, 0.5);
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 0 60px rgba(138, 43, 226, 0.6),
+                0 0 120px rgba(75, 0, 130, 0.4),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.5s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .crystal-card:hover {
+            box-shadow: 
+                0 0 80px rgba(180, 130, 255, 0.8),
+                0 0 150px rgba(138, 43, 226, 0.6),
+                inset 0 0 40px rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px) rotateX(2deg);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            text-align: center;
+            color: #e9d5ff;
+            font-size: 2.8rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 20px #a78bfa,
+                0 0 40px #7c3aed,
+                2px 2px 0 #3b0764;
+            word-break: break-word;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c4b5fd;
+            margin-bottom: 35px;
+            font-style: italic;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+
+        .crystal-ball {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .ball-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #c084fc, #6b21a8, #3b0764);
+            box-shadow: 
+                0 0 50px #a855f7,
+                inset -15px -15px 30px rgba(0,0,0,0.6),
+                inset 15px 15px 30px rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid rgba(255,255,255,0.3);
+            animation: pulseGlow 3s infinite alternate;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ball-inner::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 30%;
+            height: 30%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            filter: blur(3px);
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 30px #c084fc, inset -10px -10px 20px rgba(0,0,0,0.5); }
+            100% { box-shadow: 0 0 70px #d8b4fe, inset -20px -20px 40px rgba(0,0,0,0.7); }
+        }
+
+        .answer-preview {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #f3e8ff;
+            text-shadow: 0 0 30px #ffffff, 0 0 60px #a78bfa;
+            letter-spacing: 8px;
+            z-index: 2;
+            animation: textFlicker 2s infinite;
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 30px #fff, 0 0 60px #c084fc; }
+            50% { opacity: 0.95; text-shadow: 0 0 50px #fff, 0 0 90px #d8b4fe; }
+        }
+
+        .input-section {
+            margin: 30px 0 20px;
+        }
+
+        .question-label {
+            display: block;
+            color: #d8b4fe;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #6b21a8;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        #questionInput {
+            width: 100%;
+            padding: 18px 60px 18px 25px;
+            background: rgba(20, 5, 40, 0.6);
+            border: 2px solid #9333ea;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #f5f3ff;
+            outline: none;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #questionInput::placeholder {
+            color: #a78bfa;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        #questionInput:focus {
+            border-color: #d8b4fe;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.5),
+                0 0 30px #a855f7,
+                0 5px 15px rgba(0,0,0,0.3);
+            background: rgba(40, 10, 70, 0.7);
+        }
+
+        .ask-button {
+            position: absolute;
+            right: 8px;
+            background: linear-gradient(145deg, #7e22ce, #4c1d95);
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px #a855f7, 0 4px 0 #3b0764;
+            transition: all 0.15s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .ask-button:hover {
+            background: linear-gradient(145deg, #9333ea, #6b21a8);
+            box-shadow: 0 0 30px #c084fc, 0 4px 0 #4c1d95;
+            transform: scale(1.05);
+        }
+
+        .ask-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 20px #a855f7, 0 0 0 #3b0764;
+        }
+
+        .ask-button svg {
+            width: 30px;
+            height: 30px;
+            fill: #f3e8ff;
+            filter: drop-shadow(0 0 5px #d8b4fe);
+        }
+
+        .answer-display {
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .answer-card {
+            background: rgba(50, 10, 80, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            border-radius: 30px;
+            padding: 30px 20px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.3), 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .last-question {
+            color: #c4b5fd;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            word-break: break-word;
+            opacity: 0.8;
+            min-height: 24px;
+        }
+
+        .big-answer {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #f5f3ff;
+            text-shadow: 
+                0 0 30px #c084fc,
+                0 0 60px #8b5cf6,
+                0 0 100px #6d28d9;
+            text-transform: uppercase;
+            line-height: 1.3;
+            animation: answerAppear 0.5s ease-out;
+        }
+
+        @keyframes answerAppear {
+            0% { transform: scale(0.5); opacity: 0; filter: blur(10px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0); }
+        }
+
+        .history-hint {
+            margin-top: 20px;
+            color: #a78bfa;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .history-hint span {
+            cursor: pointer;
+            padding: 5px 15px;
+            border-radius: 30px;
+            background: rgba(107, 33, 168, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid #7e22ce;
+            transition: all 0.2s;
+        }
+
+        .history-hint span:hover {
+            background: #6b21a8;
+            color: white;
+            box-shadow: 0 0 15px #a855f7;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #a78bfa;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Адаптив */
+        @media (max-width: 500px) {
+            .crystal-card { padding: 25px 20px; }
+            h1 { font-size: 2rem; }
+            .crystal-ball { width: 140px; height: 140px; }
+            .answer-preview { font-size: 3.5rem; }
+            .big-answer { font-size: 3.5rem; }
+            #questionInput { padding: 15px 55px 15px 20px; font-size: 1rem; }
+            .ask-button { width: 48px; height: 48px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="oracle-container">
+    <div class="crystal-card">
+        <h1>◈ ОРАКУЛ ◈</h1>
+        <div class="subtitle">задай вопрос вселенной</div>
+
+        <!-- Хрустальный шар -->
+        <div class="crystal-ball">
+            <div class="ball-inner">
+                <div class="answer-preview" id="previewAnswer">?</div>
+            </div>
+        </div>
+
+        <!-- Поле ввода вопроса -->
+        <div class="input-section">
+            <label class="question-label" for="questionInput">Твой вопрос:</label>
+            <div class="input-wrapper">
+                <input type="text" id="questionInput" placeholder="Например: Я стану миллионером?" autocomplete="off">
+                <button class="ask-button" id="askButton" aria-label="Спросить">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4V20M20 12H4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M7 9L12 4L17 9" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M7 15L12 20L17 15" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Блок ответа -->
+        <div class="answer-display">
+            <div class="answer-card">
+                <div class="last-question" id="lastQuestionDisplay">—</div>
+                <div class="big-answer" id="answerDisplay">✨</div>
+            </div>
+        </div>
+
+        <!-- Подсказки и история -->
+        <div class="history-hint">
+            <span id="clearHistory">очистить историю</span>
+            <span id="exampleQuestion">пример вопроса</span>
+        </div>
+        <div class="footer-note">
+            ◇ фиолетовая магия ◇
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        "use strict";
+
+        // DOM элементы
+        const questionInput = document.getElementById('questionInput');
+        const askButton = document.getElementById('askButton');
+        const answerDisplay = document.getElementById('answerDisplay');
+        const previewAnswer = document.getElementById('previewAnswer');
+        const lastQuestionDisplay = document.getElementById('lastQuestionDisplay');
+        const clearHistoryBtn = document.getElementById('clearHistory');
+        const exampleQuestionBtn = document.getElementById('exampleQuestion');
+
+        // История (последние 5 вопросов-ответов)
+        let history = [];
+
+        // Варианты ответов с эмодзи для атмосферы
+        const yesAnswers = ['ДА ✦', 'ДА ⚡', 'ДА 🌙', 'ДА 🔮', 'ДА ✨'];
+        const noAnswers = ['НЕТ ✦', 'НЕТ ⚡', 'НЕТ 🌙', 'НЕТ 🔮', 'НЕТ ✨'];
+
+        // Загружаем историю из localStorage
+        function loadHistory() {
+            try {
+                const saved = localStorage.getItem('purpleOracleHistory');
+                if (saved) {
+                    history = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('Не удалось загрузить историю');
+                history = [];
+            }
+            updateLastQuestionDisplay();
+        }
+
+        // Сохраняем историю
+        function saveHistory() {
+            try {
+                localStorage.setItem('purpleOracleHistory', JSON.stringify(history));
+            } catch (e) {}
+        }
+
+        // Обновляем отображение последнего вопроса
+        function updateLastQuestionDisplay() {
+            if (history.length > 0) {
+                const last = history[history.length - 1];
+                lastQuestionDisplay.textContent = `«${last.question}»`;
+            } else {
+                lastQuestionDisplay.textContent = '—';
+            }
+        }
+
+        // Генерация случайного Да/Нет с красивым оформлением
+        function getRandomAnswer() {
+            const isYes = Math.random() < 0.5;
+            if (isYes) {
+                return yesAnswers[Math.floor(Math.random() * yesAnswers.length)];
+            } else {
+                return noAnswers[Math.floor(Math.random() * noAnswers.length)];
+            }
+        }
+
+        // Анимация "думания" шара
+        function animateThinking() {
+            return new Promise((resolve) => {
+                const symbols = ['◌', '◍', '◎', '◉', '●', '◉', '◎', '◍'];
+                let i = 0;
+                const interval = setInterval(() => {
+                    previewAnswer.textContent = symbols[i % symbols.length];
+                    i++;
+                }, 80);
+                
+                setTimeout(() => {
+                    clearInterval(interval);
+                    resolve();
+                }, 600);
+            });
+        }
+
+        // Главная функция: задать вопрос
+        async function askQuestion() {
+            let question = questionInput.value.trim();
+            
+            // Если пусто — предлагаем пример
+            if (question === '') {
+                question = 'Будет ли сегодня удача?';
+                questionInput.value = question;
+            }
+
+            // Запускаем анимацию "шар думает"
+            await animateThinking();
+            
+            // Получаем ответ
+            const answer = getRandomAnswer();
+            
+            // Отображаем ответ в большом поле и в шаре
+            answerDisplay.textContent = answer;
+            previewAnswer.textContent = answer.includes('ДА') ? 'ДА' : 'НЕТ';
+            
+            // Добавляем в историю
+            history.push({ question, answer, timestamp: Date.now() });
+            if (history.length > 5) history.shift(); // храним последние 5
+            
+            saveHistory();
+            updateLastQuestionDisplay();
+            
+            // Визуальный фидбек на кнопке
+            askButton.style.transform = 'scale(0.95)';
+            setTimeout(() => askButton.style.transform = '', 100);
+        }
+
+        // Очистка истории
+        function clearHistory() {
+            history = [];
+            saveHistory();
+            lastQuestionDisplay.textContent = '—';
+            answerDisplay.textContent = '✨';
+            previewAnswer.textContent = '?';
+            questionInput.value = '';
+            // небольшая анимация очистки
+            answerDisplay.style.animation = 'none';
+            setTimeout(() => answerDisplay.style.animation = '', 10);
+        }
+
+        // Вставить пример вопроса
+        function setExampleQuestion() {
+            const examples = [
+                'Стоит ли мне рискнуть?',
+                'Получится ли у меня задуманное?',
+                'Будет ли завтра хороший день?',
+                'Найду ли я любовь?',
+                'Ждёт ли меня успех?',
+                'Сбудется ли моё желание?',
+                'Правильно ли я поступаю?'
+            ];
+            const randomExample = examples[Math.floor(Math.random() * examples.length)];
+            questionInput.value = randomExample;
+            questionInput.focus();
+        }
+
+        // Обработчики событий
+        askButton.addEventListener('click', askQuestion);
+        
+        questionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                askQuestion();
+            }
+        });
+
+        clearHistoryBtn.addEventListener('click', clearHistory);
+        exampleQuestionBtn.addEventListener('click', setExampleQuestion);
+
+        // При загрузке страницы
+        loadHistory();
+        
+        // Если есть история — показываем последний ответ в шаре
+        if (history.length > 0) {
+            const last = history[history.length - 1];
+            previewAnswer.textContent = last.answer.includes('ДА') ? 'ДА' : 'НЕТ';
+            answerDisplay.textContent = last.answer;
+        } else {
+            // приветственный ответ
+            answerDisplay.textContent = '✨';
+        }
+
+        // Фокус на поле ввода при загрузке
+        questionInput.focus();
+
+        // Доп. фишка: клик по шару тоже задаёт вопрос (если текст есть)
+        document.querySelector('.crystal-ball').addEventListener('click', () => {
+            if (questionInput.value.trim() !== '') {
+                askQuestion();
+            } else {
+                setExampleQuestion();
+            }
+        });
+
+        // Маленькая пасхалка: если ввести "троллфейс" или "пнекурвуфы" — особый ответ
+        const originalAsk = askQuestion;
+        window.askQuestion = async function() {
+            const q = questionInput.value.trim().toLowerCase();
+            if (q.includes('троллфейс') || q.includes('пнекурвуфы') || q.includes('3дтролл')) {
+                await animateThinking();
+                const specialAnswers = ['ДА… НО ТРОЛЛЬ! 👹', 'НЕТ… ШУЧУ, ДА! 😈', 'ТРОЛЛФЕЙС ОДОБРЯЕТ 👍', 'ПНЕКУРВУФЫ ГОВОРЯТ ДА!'];
+                const special = specialAnswers[Math.floor(Math.random() * specialAnswers.length)];
+                answerDisplay.textContent = special;
+                previewAnswer.textContent = special.includes('ДА') ? 'ДА' : 'НЕТ';
+                history.push({ question: questionInput.value.trim(), answer: special, timestamp: Date.now() });
+                if (history.length > 5) history.shift();
+                saveHistory();
+                updateLastQuestionDisplay();
+                return;
+            }
+            originalAsk.call(this);
+        };
+        askQuestion = window.askQuestion;
+
+    })();
+</script>
+
+</body>
+</html>
